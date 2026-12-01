@@ -12,9 +12,11 @@ class Animal:
         if self.health > 0 and self not in Animal.alive:
             Animal.alive.append(self)
 
-
     def __repr__(self) -> None:
-        return (f'{{Name: {self.name}, Health: {self.health}, Hidden: {self.hidden}}}')
+        return (f"{{Name: {self.name}, "
+                f"Health: {self.health}, "
+                f"Hidden: {self.hidden}}}")
+
 
 class Herbivore(Animal):
     def hide(self) -> None:
@@ -22,6 +24,7 @@ class Herbivore(Animal):
             self.hidden = False
         else:
             self.hidden = True
+
 
 class Carnivore(Animal):
     def bite(self, animal: Animal) -> None:
