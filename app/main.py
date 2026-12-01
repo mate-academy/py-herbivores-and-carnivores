@@ -2,7 +2,10 @@ class Animal:
 
     alive = []
 
-    def __init__(self, name: str, health: int = 100, hidden: bool = False) -> None:
+    def __init__(self, name: str,
+                 health: int = 100,
+                 hidden: bool = False) \
+            -> None:
         self.health = health
         self.name = name
         self.hidden = hidden
@@ -10,14 +13,11 @@ class Animal:
             Animal.alive.append(self)
 
 
-    # def __str__(self) -> None:
-    #     return f'Name: {self.name}, Health: {self.health}, Hidden: {self.hidden}'
-
     def __repr__(self) -> None:
-        return f'{{Name: {self.name}, Health: {self.health}, Hidden: {self.hidden}}}'
+        return (f'{{Name: {self.name}, Health: {self.health}, Hidden: {self.hidden}}}')
 
 class Herbivore(Animal):
-    def hide(self):
+    def hide(self) -> None:
         if self.hidden:
             self.hidden = False
         else:
