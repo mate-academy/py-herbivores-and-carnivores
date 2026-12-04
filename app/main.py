@@ -6,8 +6,8 @@ class Animal:
         self.hidden = False
         self._health = 0
         self.health = health
-        if self.health > 0 and self not in self.__class__.alive:
-            self.__class__.alive.append(self)
+        if self.health > 0 and self not in Animal.alive:
+            Animal.alive.append(self)
 
     @property
     def health(self) -> int:
@@ -16,8 +16,8 @@ class Animal:
     @health.setter
     def health(self, value: int) -> None:
         self._health = max(0, value)
-        if self._health == 0 and self in self.__class__.alive:
-            self.__class__.alive.remove(self)
+        if self._health == 0 and self in Animal.alive:
+            Animal.alive.remove(self)
 
     def __repr__(self) -> str:
         return (f"{{Name: {self.name},"
