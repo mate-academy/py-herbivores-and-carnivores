@@ -1,5 +1,8 @@
+from __future__ import annotations
+
+
 class Animal:
-    alive = []
+    alive: list[Animal] = []
 
     def __init__(
         self,
@@ -10,9 +13,12 @@ class Animal:
         self.health = health
         self.hidden = False
 
-        Animal.alive.append(self)
+        if self.health > 0:
+            Animal.alive.append(self)
 
-    def __repr__(self) -> str:
+    def __repr__(
+        self
+    ) -> str:
         return (
             f"{{Name: {self.name}, "
             f"Health: {self.health}, "
@@ -21,7 +27,9 @@ class Animal:
 
 
 class Herbivore(Animal):
-    def hide(self) -> None:
+    def hide(
+        self
+    ) -> None:
         self.hidden = not self.hidden
 
 
