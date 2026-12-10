@@ -1,14 +1,11 @@
 class Animal:
-    alive: list["Animal"] = []
+    alive = []
 
-    def __init__(
-        self,
-        name: str,
-        health: int = 100,
-    ) -> None:
+    def __init__(self, name: str) -> None:
         self.name = name
-        self.health = health
+        self.health = 100
         self.hidden = False
+
         Animal.alive.append(self)
 
     def __repr__(self) -> str:
@@ -18,13 +15,6 @@ class Animal:
             f"Hidden: {self.hidden}}}"
         )
 
-    def lose_health(self, amount: int) -> None:
-        self.health -= amount
-        if self.health <= 0:
-            self.health = 0
-            if self in Animal.alive:
-                Animal.alive.remove(self)
-
 
 class Herbivore(Animal):
     def hide(self) -> None:
@@ -32,9 +22,17 @@ class Herbivore(Animal):
 
 
 class Carnivore(Animal):
-    def bite(
-        self,
-        herbivore: Animal,
-    ) -> None:
-        if isinstance(herbivore, Herbivore) and not herbivore.hidden:
-            herbivore.lose_health(50)
+    def bite(self, animal: Animal) -> None:
+        if not isinstance(animal, Herbivore):
+            return
+
+        if animal.hidden:
+            return
+
+        animal.health -= 50
+
+        if animal.health <= 0:
+            animal.health = 0
+
+            if animal in Animal.alive:
+                Animal.alive.remove(animal)
