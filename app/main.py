@@ -22,7 +22,7 @@ class Animal:
 
 class Herbivore(Animal):
     def hide(self) -> None:
-        self.hiden = not self.hidden
+        self.hidden = not self.hidden
 
 
 class Carnivore(Animal):
@@ -31,4 +31,3 @@ class Carnivore(Animal):
             prey.health -= 50
             if prey.health <= 0:
                 Animal.alive.remove(prey)
-
