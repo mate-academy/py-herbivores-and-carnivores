@@ -15,8 +15,6 @@ class Animal:
     def die(self) -> None:
         if self.health <= 0 and self in Animal.alive:
             Animal.alive.remove(self)
-        else:
-            print("Not DIE")
 
     def __repr__(self) -> str:
         return (
@@ -32,7 +30,10 @@ class Herbivore(Animal):
 
 
 class Carnivore(Animal):
-    def bite(self, animal: "Herbivore") -> None:
+    def bite(
+        self,
+        animal: "Herbivore"
+    ) -> None:
         if not animal.hidden and isinstance(animal, Herbivore):
             animal.health -= 50
             if animal.health <= 0:
