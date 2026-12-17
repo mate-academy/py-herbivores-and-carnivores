@@ -1,3 +1,4 @@
+
 class Animal:
     alive = []
 
@@ -6,7 +7,6 @@ class Animal:
         self.health = 100
         self.hidden = False
         Animal.alive.append(self)
-
     def __repr__(self) -> str:
         return (
             f"{{Name: {self.name}, Health: {self.health}, "
@@ -28,11 +28,6 @@ class Carnivore(Animal):
             return
 
         herbivore.health -= 50
-
-        if herbivore.health <= 0:
-            herbivore.health = 0
-            Animal.alive.remove(herbivore)
-
 
         if herbivore.health <= 0:
             herbivore.health = 0
