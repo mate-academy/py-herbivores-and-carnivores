@@ -33,3 +33,8 @@ class Carnivore(Animal):
             herbivore.health = 0
             Animal.alive.remove(herbivore)
 
+
+        if herbivore.health <= 0:
+            herbivore.health = 0
+            Animal.alive.remove(herbivore)
+
