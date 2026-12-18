@@ -1,14 +1,17 @@
 class Animal:
     alive = []
 
-    def __init__(self, name: str):
+    def __init__(self, name: str) -> None:
         self.name = name
         self.health = 100
         self.hidden = False
         Animal.alive.append(self)
 
     def __repr__(self) -> str:
-        return f"{{Name: {self.name}, Health: {self.health}, Hidden: {self.hidden}}}"
+        return (
+            f"{{Name: {self.name}, "
+            f"Health: {self.health}, Hidden: {self.hidden}}}"
+        )
 
 
 class Herbivore(Animal):
@@ -24,4 +27,3 @@ class Carnivore(Animal):
         target.health = max(0, target.health - 50)
         if target.health == 0 and target in Animal.alive:
             Animal.alive.remove(target)
-
