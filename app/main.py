@@ -9,7 +9,8 @@ class Animal:
         self.name = name
         self.health = health
         self.hidden = False
-        Animal.alive.append(self)
+        if self.health > 0:
+            Animal.alive.append(self)
 
     def __repr__(
         self,
@@ -32,7 +33,11 @@ class Carnivore(Animal):
         self,
         herbivore: Herbivore,
     ) -> None:
-        if isinstance(herbivore, Herbivore) and not herbivore.hidden:
+        if (
+            isinstance(herbivore, Herbivore)
+            and not herbivore.hidden
+            and herbivore in Animal.alive
+        ):
             herbivore.health -= 50
             if herbivore.health <= 0:
                 Animal.alive.remove(herbivore)
