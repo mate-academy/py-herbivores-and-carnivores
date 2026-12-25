@@ -36,4 +36,3 @@ class Carnivore(Animal):
 
             if animal.health == 0:
                 Animal.alive.remove(animal)
-
