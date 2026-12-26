@@ -1,50 +1,28 @@
 class Animal:
+    alive: list = []
+
     def __init__(self, name: str) -> None:
         self.name = name
-        self.health = 0
-
-    @property
-    def alive(self) -> bool:
-        return self.health >= 0
+        self.health = 100
+        self.hidden = False
+        Animal.alive.append(self)
 
     def __repr__(self) -> str:
         return (
-            f"Animal {self.name}. "
-            f"Health: {self.health}"
+            f"{{Name: {self.name}, "
+            f"Health: {self.health}, "
+            f"Hidden: {self.hidden}}}"
         )
-
-    def die(self) -> None:
-        self.health = -1
 
 
 class Herbivore(Animal):
-    def eat(self, food: str) -> None:
-        if not self.alive:
-            return
-        if food == "grass":
-            self.health += 10
-        else:
-            self.die()
-
-    def __repr__(self) -> str:
-        return (
-            f"Herbivore {self.name}. "
-            f"Health: {self.health}"
-        )
+    def hide(self) -> None:
+        self.hidden = not self.hidden
 
 
 class Carnivore(Animal):
-    def eat(self, prey: Herbivore) -> None:
-        if not self.alive:
-            return
-        if prey.alive:
-            self.health += 10
-            prey.die()
-        else:
-            self.die()
-
-    def __repr__(self) -> str:
-        return (
-            f"Carnivore {self.name}. "
-            f"Health: {self.health}"
-        )
+    def bite(self, prey: Animal) -> None:
+        if isinstance(prey, Herbivore) and not prey.hidden:
+            prey.health -= 50
+            if prey.health <= 0 and prey in Animal.alive:
+                Animal.alive.remove(prey)
