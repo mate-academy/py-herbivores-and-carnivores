@@ -34,5 +34,5 @@ class Carnivore(Animal):
         if isinstance(target, Herbivore) and not target.hidden:
             target.health = max(0, target.health - 50)
 
-        if target.health == 0 and target in Animal.alive:
-            Animal.alive.remove(target)
+            if target.health == 0 and target in Animal.alive:
+                Animal.alive.remove(target)
