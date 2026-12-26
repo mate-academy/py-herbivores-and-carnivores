@@ -1,10 +1,15 @@
+from __future__ import annotations
 from typing import ClassVar
 
 
 class Animal:
     alive: ClassVar[list[Animal]] = []
 
-    def __init__(self, name: str, health: int = 100) -> None:
+    def __init__(
+        self,
+        name: str,
+        health: int = 100
+    ) -> None:
         self.name: str = name
         self.health: int = health
         self.hidden: bool = False
