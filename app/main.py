@@ -26,7 +26,10 @@ class Herbivore(Animal):
 
 
 class Carnivore(Animal):
-    def bite(self, victim: Herbivore) -> None:
+    def bite(
+        self,
+        victim: Herbivore
+    ) -> None:
         if isinstance(victim, Herbivore) and not victim.hidden:
             victim.health -= 50
             if victim.health <= 0:
