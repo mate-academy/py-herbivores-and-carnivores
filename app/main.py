@@ -1,8 +1,11 @@
 class Animal:
-    alive = []
+    alive: list["Animal"] = []
 
     def __init__(
-        self, name: str, health: int = 100, hidden: bool = False
+        self,
+        name: str,
+        health: int = 100,
+        hidden: bool = False,
     ) -> None:
         self.name = name
         self.health = health
@@ -23,7 +26,10 @@ class Herbivore(Animal):
 
 
 class Carnivore(Animal):
-    def bite(self, other: Animal) -> None:
+    def bite(
+        self,
+        other: Animal,
+    ) -> None:
         if isinstance(other, Herbivore) and not other.hidden:
             other.health -= 50
             if other.health <= 0:
